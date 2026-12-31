@@ -44,6 +44,7 @@ jobs:
       matrix:
         include:
           - { name: Linux, os: ubuntu-24.04 }
+          - { name: Linux arm64, os: ubuntu-24.04-arm }
           - { name: macOS, os: macos-15 }
           - { name: Windows, os: windows-2025 }
     runs-on: ${{ matrix.os }}
@@ -155,6 +156,7 @@ jobs:
             macos-arm64=out/patch-macos-arm64.tar.gz \
             macos-x64=out/patch-macos-x64.tar.gz \
             linux-x64=out/patch-linux-x64.tar.gz \
+            linux-arm64=out/patch-linux-arm64.tar.gz \
             windows-x64=out/patch-windows-x64.zip \
             install-sh=out/install.sh \
             install-ps1=out/install.ps1

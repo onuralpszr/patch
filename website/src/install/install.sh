@@ -123,6 +123,7 @@ main() {
     # A shell under Rosetta says x86_64 on Apple silicon too.
     Darwin/x86_64) if [ "$(sysctl -n hw.optional.arm64 2>/dev/null || true)" = 1 ]; then kind=macos-arm64; else kind=macos-x64; fi ;;
     Linux/x86_64) kind=linux-x64 ;;
+    Linux/aarch64) kind=linux-arm64 ;;
     *) fail "there is no build for $(uname -s) on $(uname -m) yet." ;;
   esac
 

@@ -24,6 +24,7 @@ use_env() { if [ -n "${GITHUB_ENV:-}" ]; then echo "$1=$2" >> "$GITHUB_ENV"; els
 case "$(uname -s)/$(uname -m)" in
   Darwin/arm64) file="blood-$version-macos-arm64.tar.gz" sum=d057a989731a975d68da322a5cee546b72dff5a0553ae9a7df0bf3cdbe2bf028 ;;
   Linux/x86_64) file="blood-$version-linux-x86_64.tar.gz" sum=48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6 ;;
+  Linux/aarch64) file="blood-$version-linux-arm64.tar.gz" sum=5dfb7513c951b806aa32caf6c2bfedefd07e509571634624f5f27062ad219870 ;;
   MINGW*/x86_64 | MSYS*/x86_64) file="blood-$version-windows-x86_64.zip" sum=99ce754484151e748bb0a02d67c5e2889c25ba56f1b1a805a28bc4d96d3f3cbb ;;
   *) echo "setup.sh: $(uname -s) on $(uname -m) isn't supported" >&2; exit 2 ;;
 esac
@@ -48,7 +49,11 @@ case "$(uname -s)" in
       libxcb-randr0-dev libfreetype-dev libharfbuzz-dev libfontconfig-dev libdbus-1-dev
     use_env BLOOD_CC /usr/bin/clang-19
     # Only the static library, so that the app carries it.
-    get "https://github.com/gfx-rs/wgpu-native/releases/download/$wgpu/wgpu-linux-x86_64-release.zip" "$work/wgpu.zip" 95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a
+    case "$(uname -m)" in
+      x86_64) sum=95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a ;;
+      aarch64) sum=015fcdf1dbae82e614a783cc38017e5399ae0927a889fe9b69c9b664bc61b47a ;;
+    esac
+    get "https://github.com/gfx-rs/wgpu-native/releases/download/$wgpu/wgpu-linux-$(uname -m)-release.zip" "$work/wgpu.zip" "$sum"
     unzip -q "$work/wgpu.zip" -d "$work/wgpu"
     sudo mkdir -p /usr/local/include /usr/local/lib
     sudo cp -r "$work/wgpu/include/webgpu" /usr/local/include/

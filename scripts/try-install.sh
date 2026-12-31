@@ -35,6 +35,7 @@ target_map = {
     "patch-macos-arm64.tar.gz": "macos-arm64",
     "patch-macos-x64.tar.gz": "macos-x64",
     "patch-linux-x64.tar.gz": "linux-x64",
+    "patch-linux-arm64.tar.gz": "linux-arm64",
     "patch-windows-x64.zip": "windows-x64",
 }
 
